@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les 20 questions d'entretien AI Engineer · PDF gratuit</title>
+  <meta name="description" content="Les 20 questions d'entretien AI Engineer les plus probables : ce que le recruteur vérifie, le mot-clé attendu, la réponse et la relance. PDF gratuit.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero h1 em { font-style: normal; color: #22e4ff; text-shadow: 0 0 18px rgba(34,228,255,.5); }
+    ul.points { list-style: none; padding: 0; margin: 20px 0 28px; }
+    ul.points li { padding: 6px 0 6px 28px; position: relative; }
+    ul.points li::before { content: ""; position: absolute; left: 0; top: 12px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #b6ff3b; box-shadow: 0 0 8px rgba(182,255,59,.6); }
+    form, .merci { background: #0d1424; border: 1px solid #1d2638; border-radius: 16px; padding: 24px; }
+    label.email { display: block; font-weight: 700; margin-bottom: 8px; }
+    input[type=email] { width: 100%; box-sizing: border-box; font: inherit; padding: 14px 16px; border-radius: 10px; border: 2px solid #22e4ff; background: #070b14; color: #e8eefc; }
+    input[type=email]:focus { outline: none; box-shadow: 0 0 0 4px rgba(34,228,255,.25); }
+    .case { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; font-size: 15px; color: #b9c4dd; }
+    .case input { margin-top: 4px; width: 18px; height: 18px; accent-color: #22e4ff; }
+    button, .bouton { display: inline-block; width: 100%; box-sizing: border-box; text-align: center; font: inherit; font-weight: 800; padding: 15px; border-radius: 999px; border: 0; cursor: pointer; background: #22e4ff; color: #070b14; text-decoration: none; box-shadow: 0 0 24px rgba(34,228,255,.45); }
+    button[disabled] { opacity: .6; cursor: wait; }
+    .piege { position: absolute; left: -9999px; }
+    .merci h2 { margin-top: 0; color: #b6ff3b; }
+    .legal { font-size: 13px; color: #7d8aa8; margin-top: 14px; }
+    .erreur { color: #ffb43b; font-size: 14px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="handle">@entretien.ia</p>
+    <h1>Les <em>20 questions</em> d'entretien AI Engineer</h1>
+  </header>
+  <p>Le PDF gratuit, avec pour chaque question :</p>
+  <ul class="points">
+    <li>ce que le recruteur veut vraiment vérifier ;</li>
+    <li>le mot-clé attendu ;</li>
+    <li>la réponse, en quelques lignes ;</li>
+    <li>la relance probable.</li>
+  </ul>
+
+  <form id="inscription" novalidate>
+    <label class="email" for="email">Ton e-mail</label>
+    <input id="email" name="email" type="email" autocomplete="email" placeholder="prenom@exemple.com" required>
+    <input class="piege" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="case"><input type="checkbox" name="nouvelles" value="oui"> Je veux aussi recevoir les prochaines questions par e-mail (désinscription à tout moment).</label>
+    <button type="submit">Recevoir le PDF</button>
+    <p class="erreur" id="erreur" hidden>Vérifie ton adresse e-mail.</p>
+    <p class="legal">Ton e-mail sert à t'envoyer ce que tu as demandé, rien d'autre. Il n'est ni vendu ni partagé. <a href="confidentialite.html">Confidentialité</a></p>
+  </form>
+
+  <div class="merci" id="merci" hidden>
+    <h2>C'est à toi ✔</h2>
+    <p>Télécharge le PDF maintenant, et entraîne-toi à voix haute : mot-clé, structure, relance.</p>
+    <a class="bouton" href="fichiers/les-20-questions-ai-engineer.pdf" download>Télécharger le PDF</a>
+  </div>
+
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="confidentialite.html">Politique de confidentialité</a>
+  </nav>
+</main>
+<script>
+  // URL de l'application Web Google Apps Script (pdf/inscription.gs), finit par /exec.
+  const INSCRIPTION_URL = "https://script.google.com/macros/s/AKfycbxA0_l7NIYeI6-BzyzOMoiVk8WIDHa3xY72SNSn3EQngqQIhW3I9Ezsw0rIAN73tWqsdA/exec";
+  const form = document.getElementById("inscription");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const email = form.email.value.trim();
+    const erreur = document.getElementById("erreur");
+    if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email)) { erreur.hidden = false; return; }
+    erreur.hidden = true;
+    const bouton = form.querySelector("button");
+    bouton.disabled = true;
+    bouton.textContent = "Un instant…";
+    const source = new URLSearchParams(location.search).get("src") || "tiktok";
+    try {
+      await fetch(INSCRIPTION_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: new URLSearchParams({ email, nouvelles: form.nouvelles.checked ? "oui" : "non", site: form.site.value, source }),
+      });
+    } catch (e) {
+      // Le PDF reste accessible même si l'enregistrement échoue.
+    }
+    form.hidden = true;
+    document.getElementById("merci").hidden = false;
+  });
+</script>
+</body>
+</html>
